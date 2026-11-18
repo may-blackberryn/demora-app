@@ -153,6 +153,13 @@ monitor log now records the extension's memory footprint on every line.
 Guard: `Tests/MonitorMemoryHarness.py` (set `DEMORA_MONITOR_BINARY` to also
 check the built binary's `__DATA` size).
 
+Confirmed on the owner's iPhone (TestFlight, 88889f1, 2026-11-18): with
+Demora closed the monitor ran a day-night start warning and interval start
+(11:17, 11:22), the socials threshold warning (11:32) and the socials
+threshold (12:10), each finishing, at 2.6–3.9 MB of the 6 MB cap; socials
+blocked. Not yet seen: the midnight rollover (heaviest callback), session
+ends and extra-time tiers in the background.
+
 ## Verification
 Full verify after each step; commit per step by name; fresh reviewer at the
 end; signed Debug install. Device checks with the app closed are required for
