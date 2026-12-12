@@ -222,6 +222,8 @@ struct RootView: View {
                 // the tabs on a language change; navigation paths that must
                 // survive live in AppModel, and the reports re-query anyway.
                 .id(model.language)
+                // LEVEL's gift card, after setup (LevelPerk.swift).
+                .modifier(LevelPerkFirstOpen())
                 .alert(
                     model.queueNotice != nil ? tr(model.queueNoticeIsCapacity ? "Background monitoring limit" : "Already pending")
                                              : tr("Trusted contact removed"),

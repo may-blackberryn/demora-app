@@ -141,8 +141,9 @@ def status(code, source=None):
 NON_LATIN = {'el', 'ru', 'uk', 'ja', 'ko', 'th', 'zh-Hans', 'zh-Hant', 'bn', 'gu', 'kn', 'ml',
              'mr', 'or', 'pa', 'ta', 'te', 'ar', 'he', 'ur', 'hi'}
 # Names that stay in Latin letters in every language (brands, products, units).
+# LEVEL, TestFlight, Time Wizard, App Attest: the LEVEL perk (Latch/LevelPerk.swift).
 LATIN_NAMES = re.compile(
-    r'Demora|demora|iPadOS|iOS|iPhone|iPad|Apple ID|Apple|Screen Time|App Store|Safari|iCloud|'
+    r'Demora|demora|LEVEL|TestFlight|Time Wizard|App Attest|iPadOS|iOS|iPhone|iPad|Apple ID|Apple|Screen Time|App Store|Safari|iCloud|'
     r'CloudKit|Face ID|Touch ID|Natural Earth|Instagram|TikTok|YouTube|Trello|EFF|PIN|OK|URL|'
     r'GPS|SNS|AM|PM|ID|[Ee]-?mail|[\w.-]+@[\w.-]+|[\w-]+\.(?:com|app|org|net)\b')
 REPEATED = re.compile(r'([^\W\d_]{1,4})\1{3,}')

@@ -68,6 +68,12 @@ struct YouView: View {
                         onSent: { model.youPath.append(.requestsSent) })
                     approvingSection
                     NotificationsSection()
+                    // LEVEL's gift for Demora users (LevelPerk.swift).
+                    #if DEBUG
+                    if !DemoMode.isOn { LevelPerkSection() }
+                    #else
+                    LevelPerkSection()
+                    #endif
                     appSection
                     #if DEBUG
                     if !DemoMode.isOn { developerSection }

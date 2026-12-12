@@ -2399,3 +2399,27 @@ monitor still set up for an earlier day (its extra-time event names carry the
 old date, so a granted extra time could never end). Insights keeps its
 refresh button: its list scrolls inside Apple's report process, which a host
 pull-to-refresh can't reach.
+
+## LEVEL perk — 2026-12-12
+
+Owner request: Demora users get LEVEL's Time Wizard outfit and badge free.
+Mock-ups approved (https://claude.ai/artifact/D44ha7CMxAzqBjndsNrjdk) with one
+change: LEVEL is in TestFlight, not the App Store. LEVEL's side: level-app
+`docs/demora-perk.md`; the Worker route: `Backend/perk.js` (not deployed).
+
+| Decision | Why | Done? |
+| --- | --- | --- |
+| One constant, `LevelPerk.getLevelURL` = LEVEL's public TestFlight link; the copy says "Free beta on TestFlight" while it is TestFlight | Switch to LEVEL's App Store URL at its launch (2 Mar 2027) in one place | Yes |
+| Claim = `postAttested("perk/claim", ["perk": "time_wizard"])` → one-time Ed25519 code → open `levelfitness.app/perk/demora?t=` | Reuses App Attest (genuine Demora), no install detection, no account; nothing about usage or rules is sent | Yes |
+| The card shows on the tabs after setup (new and existing users), counted before it shows; closed without a claim it shows once more 7 days later, then never; never after a claim; never in setup, the welcome or demo mode. You → LEVEL perk always stays (`LevelPerkCardGate`) | Owner's answer to open question 3, 2026-12-12 | Yes |
+| "A gift for Demora users" with a "From the makers of Demora" byline; the name is final: Time Wizard (Spanish: Mago del Tiempo, as in LEVEL) | Owner's answers to open questions 1–2, 2026-12-12 | Yes |
+| A web-page claim (no LEVEL installed) doesn't count as claimed | Demora can't know it reached LEVEL; the second card can still remind | Yes |
+| You row says "Claimed in LEVEL" only after the link opened with LEVEL installed | Demora can't see LEVEL's answer; without LEVEL the web page opened instead | Yes |
+| `level` in LSApplicationQueriesSchemes; only `canOpenURL` to skip straight to the claim | Board flow: "Claim in LEVEL" first when LEVEL is there | Yes |
+| 23 new keys in all 44 tables | CLAUDE.md: update all catalogs | Yes |
+| Website privacy paragraph (EN + ES) on `demora-website` branch `feat/level-perk-privacy` | New network use must be disclosed; ships with the release | Yes, not deployed |
+
+Harness: `Tests/LevelPerkHarness.py` (one TestFlight constant, the claim
+sends only the perk name, code shape = LEVEL's, query scheme, card gating,
+keys in every table). Not seen on a phone; App Attest needs a signed build and
+the Worker route deployed with `PERK_SIGNING_KEY`.

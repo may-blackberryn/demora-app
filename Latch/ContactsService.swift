@@ -142,7 +142,8 @@ enum EmailCodeService {
 
     /// Like `post`, but attaches an App Attest assertion over the exact body
     /// bytes so the Worker can confirm the call came from a genuine app install.
-    private static func postAttested(_ path: String,
+    /// Also the LEVEL perk's claim (`LevelPerk.swift`).
+    static func postAttested(_ path: String,
                                      _ payload: [String: Any]) async throws -> [String: Any] {
         var body = payload
         body["token"] = LatchConstants.overrideAppToken
